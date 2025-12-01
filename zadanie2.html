@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Практическое задание №2</title>
+</head>
+<body>
+    <h1>Практическое задание №2</h1>
+
+    <script>
+
+        var array1 = [];
+        for (var i = 0; i < 10; i++) {
+            array1.push(Math.floor(Math.random() * 100));
+        }
+
+        function printArray(arr) {
+            document.write("<p><b>Массив:</b> [" + arr.join(", ") + "]</p>");
+        }
+
+        function printEvenElements(arr) {
+            var evenArr = [];
+            for (var i = 0; i < arr.length; i++) {
+                if (arr[i] % 2 === 0) {
+                    evenArr.push(arr[i]);
+                }
+            }
+            document.write("<p><b>Четные элементы:</b> [" + evenArr.join(", ") + "]</p>");
+        }
+
+        function sumArray(arr) {
+            var sum = 0;
+            for (var i = 0; i < arr.length; i++) {
+                sum += arr[i];
+            }
+            return sum;
+        }
+
+        function maxElement(arr) {
+            var max = arr[0];
+            for (var i = 1; i < arr.length; i++) {
+                if (arr[i] > max) {
+                    max = arr[i];
+                }
+            }
+            return max;
+        }
+
+        function addElement(arr, index, element) {
+            arr.splice(index, 0, element);
+            return arr;
+        }
+
+        function removeElement(arr, index) {
+            arr.splice(index, 1);
+            return arr;
+        }
+
+        document.write("<h2>Задание 1</h2>");
+        printArray(array1);
+        printEvenElements(array1);
+        document.write("<p><b>Сумма элементов:</b> " + sumArray(array1) + "</p>");
+        document.write("<p><b>Максимальный элемент:</b> " + maxElement(array1) + "</p>");
+
+        var tempArray = array1.slice();
+        addElement(tempArray, 3, 999);
+        document.write("<p><b>После добавления 999 на индекс 3:</b> [" + tempArray.join(", ") + "]</p>");
+
+        tempArray = array1.slice();
+        removeElement(tempArray, 2);
+        document.write("<p><b>После удаления элемента с индексом 2:</b> [" + tempArray.join(", ") + "]</p>");
+
+        var array2 = [];
+        for (var i = 0; i < 5; i++) {
+            array2.push(Math.floor(Math.random() * 100));
+        }
+
+        function unionArrays(arr1, arr2) {
+            var result = [];
+            for (var i = 0; i < arr1.length; i++) {
+                if (result.indexOf(arr1[i]) === -1) {
+                    result.push(arr1[i]);
+                }
+            }
+            for (var i = 0; i < arr2.length; i++) {
+                if (result.indexOf(arr2[i]) === -1) {
+                    result.push(arr2[i]);
+                }
+            }
+            return result;
+        }
+
+        function intersectArrays(arr1, arr2) {
+            var result = [];
+            for (var i = 0; i < arr1.length; i++) {
+                if (arr2.indexOf(arr1[i]) !== -1 && result.indexOf(arr1[i]) === -1) {
+                    result.push(arr1[i]);
+                }
+            }
+            return result;
+        }
+
+        function differenceArrays(arr1, arr2) {
+            var result = [];
+            for (var i = 0; i < arr1.length; i++) {
+                if (arr2.indexOf(arr1[i]) === -1) {
+                    result.push(arr1[i]);
+                }
+            }
+            return result;
+        }
+
+        document.write("<h2>Задание 2</h2>");
+        document.write("<p><b>Первый массив:</b> [" + array1.join(", ") + "]</p>");
+        document.write("<p><b>Второй массив:</b> [" + array2.join(", ") + "]</p>");
+        document.write("<p><b>Объединение без повторений:</b> [" + unionArrays(array1, array2).join(", ") + "]</p>");
+        document.write("<p><b>Общие элементы:</b> [" + intersectArrays(array1, array2).join(", ") + "]</p>");
+        document.write("<p><b>Элементы из первого, которых нет во втором:</b> [" + differenceArrays(array1, array2).join(", ") + "]</p>");
+
+        var fruits = ["Яблоко", "Банан", "Апельсин", "Груша", "Киви", "Манго", "Виноград", "Ананас"];
+        fruits.sort();
+
+        function printFruitsList(arr) {
+            document.write("<ul>");
+            for (var i = 0; i < arr.length; i++) {
+                document.write("<li>" + arr[i] + "</li>");
+            }
+            document.write("</ul>");
+        }
+
+        function findFruit(arr, fruitName) {
+            var lowerFruit = fruitName.toLowerCase();
+            for (var i = 0; i < arr.length; i++) {
+                if (arr[i].toLowerCase() === lowerFruit) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        document.write("<h2>Задание 3</h2>");
+        document.write("<p>Список фруктов:</p>");
+        printFruitsList(fruits);
+        document.write("<p><b>Поиск 'банан':</b> индекс " + findFruit(fruits, "банан") + "</p>");
+        document.write("<p><b>Поиск 'КИВИ':</b> индекс " + findFruit(fruits, "КИВИ") + "</p>");
+        document.write("<p><b>Поиск 'лимон':</b> индекс " + findFruit(fruits, "лимон") + "</p>");
+
+    </script>
+</body>
+</html>
